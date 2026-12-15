@@ -1,0 +1,7 @@
+{{- /* ```mermaid blocks. The source ships as a plain <pre> (what feed readers and no-JS
+       visitors see); assets/js/diagrams.js draws the diagram next to it and hides it.
+       The flag makes baseof.html load the script on this page only. */ -}}
+{{- .Page.Store.Set "hasDiagrams" true -}}
+<figure class="diagram">
+<pre class="diagram-src">{{ .Inner }}</pre>
+</figure>

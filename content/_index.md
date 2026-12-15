@@ -1,5 +1,5 @@
 ---
-title: "David L. Dotson"
+title: "the broader things"
 ---
 
 <!-- TODO(David): one-line thesis of what this site is about. -->

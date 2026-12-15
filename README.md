@@ -1,4 +1,6 @@
-# dotsdl.com
+# broaderthings.org
+
+**the broader things**: the writing of David L. Dotson.
 
 Personal site: short build logs in `/notes`, longer pieces in `/essays`. Static Hugo site with a small custom theme, deployed to GitHub Pages by GitHub Actions. New posts reach email subscribers through Buttondown's RSS-to-email.
 
@@ -53,6 +55,8 @@ Essays also take `series: [name]` for multi-part pieces. Images go in the post's
 
 Math: `\( … \)` inline, `$$ … $$` or `\[ … \]` for display. It is rendered to MathML at build time; no math JavaScript loads.
 
+Diagrams: a fenced ```` ```mermaid ```` block is drawn with [Mermaid](https://mermaid.js.org) in the browser, in the site's colors, and redrawn when the light/dark theme changes. Pages without one load no diagram code. Feed readers and visitors without JavaScript see the diagram source as a code block, and the feed item opens with a "Best read on the site" line. Don't set a Mermaid `theme` in a diagram's own config; it would override the site colors.
+
 **URLs are frozen.** Permalinks are `/notes/<slug>/` and `/essays/<slug>/`, and feed item IDs are those permalinks. Changing a slug after publishing breaks inbound links and makes Buttondown send the post again.
 
 ## Deployment
@@ -74,7 +78,7 @@ These happen outside the repo. Do them in this order.
 
 ### 1. Domain and DNS
 
-- [ ] Confirm the registrar for `dotsdl.com` and that you can edit its DNS.
+- [x] Confirm the registrar for `broaderthings.org` and that you can edit its DNS.
 - [ ] Apex records pointing at GitHub Pages ([GitHub's docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)):
 
   | Type | Name | Value |
@@ -89,23 +93,29 @@ These happen outside the repo. Do them in this order.
   | AAAA | `@` | `2606:50c0:8003::153` |
   | CNAME | `www` | `dotsdl.github.io` |
 
-- [ ] Verify the domain for your GitHub account (Settings → Pages → Add a domain). This adds a `_github-pages-challenge-dotsdl` TXT record and stops anyone else's repo from claiming the domain.
+  As of 2026-12-03 the A records and `www` resolve; the four AAAA records are missing.
+
+- [ ] Verify the domain for your GitHub account (Settings → Pages → Add a domain). This adds a `_github-pages-challenge-dotsdl` TXT record and stops anyone else's repo from claiming the domain. (`dotsdl.com` is verified; `broaderthings.org` is not yet.)
 
 ### 2. GitHub repository
 
-- [ ] Create the public repo `dotsdl/dotsdl.com` and push `main`.
+- [x] Public repo `dotsdl/broaderthings.org` (renamed from `dotsdl/dotsdl.com`; the 2025 site is archived as `dotsdl/broaderthings-2025`).
 - [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-- [ ] Settings → Pages → Custom domain: `dotsdl.com`. With Actions deployments this setting is what counts; `static/CNAME` is kept as a record of the domain but GitHub ignores it here.
+- [ ] Settings → Pages → Custom domain: `broaderthings.org`. With Actions deployments this setting is what counts; `static/CNAME` is kept as a record of the domain but GitHub ignores it here.
 - [ ] Tick **Enforce HTTPS** once the certificate is issued (can take up to a day after DNS resolves).
 - [ ] Optional: protect `main` so that PRs must pass the "Build and deploy / build" check. If you do, let yourself bypass it, or `make publish`'s direct push to `main` will be rejected.
 
+### 2b. dotsdl.com
+
+`dotsdl.com` was this site's first domain. It is now served by `dotsdl/dotsdl.com-redirect`, whose 404 page sends every path to the same path on `broaderthings.org`. Its DNS stays as it is.
+
 ### 3. Buttondown (email)
 
-Set this up only after `https://dotsdl.com/index.xml` is live on the real domain, so the feed item IDs Buttondown records are the final permalinks.
+Set this up only after `https://broaderthings.org/index.xml` is live on the real domain, so the feed item IDs Buttondown records are the final permalinks.
 
 - [ ] Create the account and newsletter.
 - [ ] Add a custom sending domain and the SPF and DKIM DNS records Buttondown gives you.
-- [ ] Set up RSS-to-email on **`https://dotsdl.com/index.xml`** (the combined feed: every note and essay, full content).
+- [ ] Set up RSS-to-email on **`https://broaderthings.org/index.xml`** (the combined feed: every note and essay, full content).
 - [ ] Start in **draft** mode: each new post becomes a draft email you review. Switch to auto-send once a few look right.
 - [ ] Send yourself a test of the sample math essay and check that it reads acceptably. The post opens with a "Best read on the site" link because many email clients don't render MathML.
 - [ ] If Buttondown offers subscribers a digest (batched) delivery option, turn it on so readers can choose it. The site sends every post by default and needs no scheduled job either way.
@@ -132,6 +142,12 @@ Set this up only after `https://dotsdl.com/index.xml` is live on the real domain
 - Both scripts are bundled into one file loaded in `<head>`, so a saved theme applies before the first paint. It's a file rather than inline because an inline script stops lychee from reading the rest of the page.
 - Syntax highlighting colors are in `assets/css/chroma.css` and use the same custom properties.
 
+## Mermaid
+
+Mermaid's ESM build is vendored in `static/vendor/mermaid-<version>/`. It is the minified entry point plus its chunks, so a page fetches only the diagram types it uses (about 240 KB gzipped for flowcharts plus state diagrams). `SOURCE` in that directory records the npm tarball and its checksum. To upgrade, run `scripts/vendor-mermaid.sh <version>`, which checks the tarball against the npm registry's sha512. Then change the version in `assets/js/diagrams.js`, delete the old directory, and look at a page with diagrams in both themes.
+
+The diagram code is `layouts/_markup/render-codeblock-mermaid.html` (marks the page), `layouts/_partials/diagrams.html` (loaded from `baseof.html` only on marked pages), and `assets/js/diagrams.js` (theme colors, redraw on theme change, and a 75% floor on scaling so labels stay readable; past that the diagram scrolls sideways).
+
 ## Licenses
 
-Code and templates: MIT (`LICENSE`). Posts and other writing in `content/`: CC BY 4.0 (`LICENSE-content`). Source Serif 4: SIL OFL 1.1.
+Code and templates: MIT (`LICENSE`). Posts and other writing in `content/`: CC BY 4.0 (`LICENSE-content`). Source Serif 4: SIL OFL 1.1. Mermaid: MIT (`static/vendor/mermaid-*/LICENSE`, with its third-party notices alongside).

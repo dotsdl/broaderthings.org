@@ -3,7 +3,7 @@
 {{ .Content }}
 <ul class="cards">
 {{- range hugo.Data.projects }}
-  <li class="card">
+  <li class="card" id="{{ .name | anchorize }}">
     <h2>{{ .name }}</h2>
     <p>{{ .description }}</p>
     {{ with .role }}<p class="meta">Role: {{ . }}</p>{{ end }}

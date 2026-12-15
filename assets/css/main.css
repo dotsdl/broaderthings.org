@@ -13,7 +13,7 @@
   src: url("/fonts/source-serif-4-wght-italic.woff2") format("woff2");
 }
 
-/* dotsdl.com theme: mint (curiosity, experimentation) + gold (quiet accent).
+/* broaderthings.org theme: mint (curiosity, experimentation) + gold (quiet accent).
    Text-bearing colors meet WCAG AA in both schemes; --gold-soft is decorative only. */
 :root {
   --bg: #f6f8f4;
@@ -287,3 +287,10 @@ th { font-weight: 600; }
 .post .content pre, .page .content pre { font-size: 0.9rem; }
 .post .content pre code, .page .content pre code { font-size: 1em; }
 .post .content :not(pre) > code, .page .content :not(pre) > code { font-size: 0.8em; }
+
+/* Diagrams (```mermaid; drawn by assets/js/diagrams.js). Until drawn, or without JS, the source shows as code. */
+/* Wider than the text column where the screen allows (up to 58rem), centered on it. */
+.diagram { margin: 1.75rem min(0px, (100% - min(100vw - 2rem, 58rem)) / 2); }
+.diagram-out { overflow-x: auto; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-raised); text-align: center; }
+.diagram-out svg { max-width: 100%; height: auto; }
+.diagram-out svg * { filter: none !important; }  /* Mermaid's gray drop shadows muddy the dark theme */

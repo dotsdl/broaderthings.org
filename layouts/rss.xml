@@ -27,8 +27,12 @@
     {{- end }}
     {{- range $pages }}
     {{- $body := .Content }}
-    {{- if .Params.math }}
-      {{- $body = printf "<p><em>This post contains math. <a href=\"%s\">Best read on the site.</a></em></p>\n%s" .Permalink $body }}
+    {{- /* .Content has run the render hooks, so the diagram flag is set by now */}}
+    {{- $has := slice }}{{ $link := .Permalink }}
+    {{- if .Params.math }}{{ $has = $has | append "math" }}{{ end }}
+    {{- if .Store.Get "hasDiagrams" }}{{ $has = $has | append "diagrams" }}{{ end }}
+    {{- with $has }}
+      {{- $body = printf "<p><em>This post contains %s. <a href=\"%s\">Best read on the site.</a></em></p>\n%s" (delimit . " and ") $link $body }}
     {{- end }}
     {{- with .Params.syndication }}
       {{- $links := slice }}

@@ -10,5 +10,8 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{- if .Store.Get "hasDiagrams" }}
+{{ partial "diagrams.html" . }}
+{{- end }}
 </body>
 </html>

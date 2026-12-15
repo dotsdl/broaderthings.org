@@ -1,0 +1,5 @@
+{{- /* Loaded only on pages with a ```mermaid block. A module script, so it runs after parsing
+       and never blocks rendering; Mermaid itself is self-hosted in static/vendor/ and fetches
+       only the chunks for the diagram types on the page. */ -}}
+{{- $js := resources.Get "js/diagrams.js" | resources.ExecuteAsTemplate "js/diagrams.js" site | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

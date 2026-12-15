@@ -30,7 +30,7 @@ build: ## production build into public/; any warning fails the build
 linkcheck: ## check internal links in public/ (offline)
 	$(LYCHEE) --no-progress --offline \
 	  --root-dir "$(PUBLIC)" --index-files index.html \
-	  --remap '^https://dotsdl\.com/(.*)$$ file://$(PUBLIC)/$$1' \
+	  --remap '^https://broaderthings\.org/(.*)$$ file://$(PUBLIC)/$$1' \
 	  '$(PUBLIC)/**/*.html'
 
 todos: ## warn (never fail) while TODO(David) placeholders remain

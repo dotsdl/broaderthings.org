@@ -1,6 +1,6 @@
-baseURL = "https://dotsdl.com/"
+baseURL = "https://broaderthings.org/"
 locale = "en-US"
-title = "David L. Dotson"
+title = "the broader things"
 enableRobotsTXT = true
 
 [params]
