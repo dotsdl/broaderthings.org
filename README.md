@@ -101,7 +101,7 @@ These happen outside the repo. Do them in this order.
 - [x] Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 - [x] Settings → Pages → Custom domain: `broaderthings.org`. With Actions deployments this setting is what counts; `static/CNAME` is kept as a record of the domain but GitHub ignores it here.
 - [x] Tick **Enforce HTTPS** once the certificate is issued (can take up to a day after DNS resolves).
-- [ ] Optional: protect `main` so that PRs must pass the "Build and deploy / build" check. If you do, let yourself bypass it, or `make publish`'s direct push to `main` will be rejected.
+- [x] Optional: protect `main` so that PRs must pass the "Build and deploy / build" check. If you do, let yourself bypass it, or `make publish`'s direct push to `main` will be rejected. Done with the `main` ruleset (Settings → Rules → Rulesets): required check `build` (GitHub Actions), no deletion, no force push, and repository admins can always bypass.
 
 ### 2b. dotsdl.com
 
