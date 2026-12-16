@@ -2,6 +2,7 @@ baseURL = "https://broaderthings.org/"
 locale = "en-US"
 title = "the broader things"
 enableRobotsTXT = true
+capitalizeListTitles = false  # generated titles (tags, tag names) stay lowercase, like every heading
 
 [params]
   author = "David L. Dotson"
@@ -44,26 +45,26 @@ enableRobotsTXT = true
 
 [menus]
   [[menus.main]]
-    name = "Notes"
+    name = "notes"
     pageRef = "/notes"
     weight = 10
   [[menus.main]]
-    name = "Essays"
+    name = "essays"
     pageRef = "/essays"
     weight = 20
   [[menus.main]]
-    name = "Projects"
-    pageRef = "/projects"
+    name = "action"
+    pageRef = "/action"
     weight = 30
   [[menus.main]]
-    name = "Now"
+    name = "now"
     pageRef = "/now"
     weight = 40
   [[menus.main]]
-    name = "About"
-    pageRef = "/about"
+    name = "contact"
+    pageRef = "/contact"
     weight = 50
   [[menus.main]]
-    name = "RSS"
+    name = "rss"
     url = "/index.xml"
     weight = 60

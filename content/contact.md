@@ -1,5 +1,6 @@
 ---
-title: "About"
+title: "contact"
+aliases: [/about/]
 ---
 
 <!-- TODO(David): About page copy. -->

@@ -193,7 +193,7 @@ h2 { font-size: 1.3rem; }
 h3 { font-size: 1.1rem; }
 h2 a { color: inherit; text-decoration: none; }
 .latest > h2, .subscribe h2 {
-  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint); font-weight: 600;
+  font-size: 0.95rem; letter-spacing: 0.02em; color: var(--mint); font-weight: 600;  /* lowercase, like every heading */
 }
 .latest > h2 a:hover { color: var(--fg); }
 
