@@ -2,8 +2,12 @@
 title: "the broader things"
 ---
 
-<!-- TODO(David): one-line thesis of what this site is about. -->
-<p class="thesis todo">[TODO: one-line thesis of what this site is about]</p>
+**the broader things** is my perspective on a rapidly-changing world.
 
-<!-- TODO(David): one-paragraph intro: who you are and what you write about here. -->
-<p class="todo">[TODO: one-paragraph intro]</p>
+Most of what I share are unrefined [notes]() capturing the kernel of an idea, an impression, or a fleeting musing.
+
+Occasionally these inform a more robust thesis, and these become [essays]().
+
+Both weave together with meaningful [action](), which I also try to document when possible.
+
+But all we ever have is the present; what I'm interested in and what I'd love to collaborate on [now](). Almost always down for a chat, so don't hesitate to [contact]() me.
