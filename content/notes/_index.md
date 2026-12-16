@@ -1,5 +1,5 @@
 ---
-title: "Notes"
+title: "notes"
 ---
 
 Short, frequent build logs.

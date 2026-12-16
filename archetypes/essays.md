@@ -1,5 +1,5 @@
 ---
-title: "{{ .File.ContentBaseName | replaceRE `-` ` ` | title }}"
+title: "{{ .File.ContentBaseName | replaceRE `-` ` ` }}"
 date: {{ .Date }}
 draft: true
 tags: []

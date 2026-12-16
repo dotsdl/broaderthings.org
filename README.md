@@ -126,7 +126,7 @@ Set this up only after `https://broaderthings.org/index.xml` is live on the real
 
 ### 5. Content before launch
 
-- [ ] Replace every `TODO(David)`: `make check` lists them (home thesis and intro, About, Now, project descriptions and roles, the two `hugo.toml` params).
+- [ ] Replace every `TODO(David)`: `make check` lists them (home thesis and intro, contact, now, project descriptions and roles, the two `hugo.toml` params).
 - [ ] Have two or three real posts ready, then delete the three sample posts (`content/notes/*sample*`, `content/essays/sample-essay`).
 
 ## Theme notes

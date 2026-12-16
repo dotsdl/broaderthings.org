@@ -1,5 +1,5 @@
 ---
-title: "Design: alchemiscale Strategist"
+title: "design : alchemiscale strategist"
 date: 2025-06-05T21:15:00-07:00
 draft: false
 tags: [alchemiscale, design]
